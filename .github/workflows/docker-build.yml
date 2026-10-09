@@ -1,3 +1,4 @@
+# Modified by YOIMIYA66, 2026-10-09: preserve upstream image ownership.
 name: Build and Push Multi-Arch Docker Image
 
 on:
@@ -12,6 +13,7 @@ env:
 
 jobs:
   build-and-push:
+    if: github.repository == 'xiamuceer-j/MuMuAINovel'
     runs-on: ubuntu-latest
     
     steps:

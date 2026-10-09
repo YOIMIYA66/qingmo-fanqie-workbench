@@ -1,3 +1,4 @@
+# Modified by YOIMIYA66 for QingMo, 2026-10-09; see MODIFICATIONS.md.
 """项目管理API"""
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Request
 from fastapi.responses import Response
@@ -204,6 +205,12 @@ async def delete_project(
     request: Request,
     db: AsyncSession = Depends(get_db)
 ):
+    from app.services.fanqie_workbench import project_lock
+    async with project_lock(project_id):
+        return await _delete_project_locked(project_id, request, db)
+
+
+async def _delete_project_locked(project_id: str, request: Request, db: AsyncSession):
     try:
         # 从认证中间件获取用户ID
         user_id = getattr(request.state, 'user_id', None)
@@ -227,6 +234,17 @@ async def delete_project(
             raise HTTPException(status_code=404, detail="项目不存在")
         
         project_title = project.title
+
+        from app.models.fanqie import FanqieWorkbench, FanqieQueueItem
+        workbench = await db.get(FanqieWorkbench, project_id)
+        in_flight = (await db.execute(select(FanqieQueueItem.id).where(
+            FanqieQueueItem.project_id == project_id,
+            FanqieQueueItem.status.in_(["generating", "submitting"])
+        ))).first()
+        if (workbench and workbench.run_status == "running") or in_flight:
+            raise HTTPException(409, "请先暂停番茄自动任务并等待当前步骤结束，再删除项目")
+        await db.execute(delete(FanqieQueueItem).where(FanqieQueueItem.project_id == project_id))
+        await db.execute(delete(FanqieWorkbench).where(FanqieWorkbench.project_id == project_id))
         
         # 删除向量数据库中的记忆（user_id已在上面获取）
         if user_id:

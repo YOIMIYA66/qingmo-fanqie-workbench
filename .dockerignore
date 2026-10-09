@@ -1,3 +1,4 @@
+# Modified by YOIMIYA66 for QingMo, 2026-10-09; see MODIFICATIONS.md.
 # Python
 __pycache__/
 *.py[cod]
@@ -6,6 +7,7 @@ __pycache__/
 .Python
 env/
 venv/
+.venv/
 ENV/
 *.egg-info/
 dist/
@@ -35,6 +37,18 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+.env.*
+!.env.example
+*.key
+*.pem
+cookies*.json
+storage-state*.json
+storage_state*.json
+.auth/
+.publish-check/
+data/
+backend/data/
+backend/storage/
 
 # 数据库文件（不包含在镜像中）
 data/*.db
@@ -62,6 +76,10 @@ logs/
 docs/
 *.md
 !README.md
+!README_UPSTREAM.md
+!THIRD_PARTY_NOTICES.md
+!MODIFICATIONS.md
+!**/NOTICE.md
 !backend/app/skills/**/*.md
 
 # 测试

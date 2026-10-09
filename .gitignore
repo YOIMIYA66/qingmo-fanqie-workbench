@@ -1,3 +1,4 @@
+# Modified by YOIMIYA66 for QingMo, 2026-10-09; see MODIFICATIONS.md.
 # Python
 __pycache__/
 *.py[cod]
@@ -42,6 +43,15 @@ env/
 .env
 .env.local
 .env.*.local
+.env.*
+!.env.example
+*.key
+*.pem
+cookies*.json
+storage-state*.json
+storage_state*.json
+.auth/
+.publish-check/
 
 # Database files
 *.db
@@ -127,6 +137,10 @@ test.json
 tests/
 # Local test suite (kept outside version control)
 backend/tests/
+!backend/tests/
+backend/tests/*
+!backend/tests/fanqie/
 **/test_*.py
 **/*_test.py
+!backend/tests/fanqie/test_*.py
 tool/

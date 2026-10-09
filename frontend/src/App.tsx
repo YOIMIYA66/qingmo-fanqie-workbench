@@ -1,3 +1,4 @@
+// Modified by YOIMIYA66 for QingMo, 2026-10-09; see MODIFICATIONS.md.
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import ProjectList from './pages/ProjectList';
 import ProjectWizardNew from './pages/ProjectWizardNew';
@@ -11,6 +12,7 @@ import Relationships from './pages/Relationships';
 import RelationshipGraph from './pages/RelationshipGraph';
 import Organizations from './pages/Organizations';
 import Chapters from './pages/Chapters';
+import FanqieWorkbench from './pages/FanqieWorkbench';
 import ChapterReader from './pages/ChapterReader';
 import ChapterAnalysis from './pages/ChapterAnalysis';
 import Foreshadows from './pages/Foreshadows';
@@ -56,6 +58,7 @@ function App() {
           <Route path="/user-management" element={<ProtectedRoute><UserManagement /></ProtectedRoute>} />
           <Route path="/chapters/:chapterId/reader" element={<ProtectedRoute><ChapterReader /></ProtectedRoute>} />
           <Route path="/project/:projectId" element={<ProtectedRoute><ProjectDetail /></ProtectedRoute>}>
+            <Route path="fanqie" element={<FanqieWorkbench />} />
             <Route index element={<Navigate to="sponsor" replace />} />
             <Route path="world-setting" element={<WorldSetting />} />
             <Route path="careers" element={<Careers />} />

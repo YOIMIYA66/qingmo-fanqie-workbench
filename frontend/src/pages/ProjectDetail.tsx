@@ -1,3 +1,4 @@
+// Modified by YOIMIYA66 for QingMo, 2026-10-09; see MODIFICATIONS.md.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, Outlet, Link, useLocation } from 'react-router-dom';
 import { Layout, Menu, Spin, Button, Drawer, Space, theme } from 'antd';
@@ -152,6 +153,7 @@ export default function ProjectDetail() {
   // Hook 内部已经更新了 store，不需要再次刷新
 
   const menuItems = [
+    { key: 'fanqie', icon: <BookOutlined />, label: <Link to={`/project/${projectId}/fanqie`}>番茄工作台</Link> },
     {
       key: 'sponsor',
       icon: <HeartOutlined />,
@@ -237,6 +239,7 @@ export default function ProjectDetail() {
   ];
 
   const menuItemsCollapsed = [
+    { key: 'fanqie', icon: <BookOutlined />, label: <Link to={`/project/${projectId}/fanqie`}>番茄工作台</Link> },
     {
       key: 'sponsor',
       icon: <HeartOutlined />,
@@ -312,6 +315,7 @@ export default function ProjectDetail() {
   // 根据当前路径动态确定选中的菜单项
   const selectedKey = useMemo(() => {
     const path = location.pathname;
+    if (path.includes('/fanqie')) return 'fanqie';
     if (path.includes('/world-setting')) return 'world-setting';
     if (path.includes('/careers')) return 'careers';
     if (path.includes('/relationships')) return 'relationships';

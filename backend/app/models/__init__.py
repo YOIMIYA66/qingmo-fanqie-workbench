@@ -1,3 +1,4 @@
+# Modified by YOIMIYA66 for QingMo, 2026-10-09; see MODIFICATIONS.md.
 """数据模型导出"""
 from app.models.project import Project
 from app.models.outline import Outline
@@ -21,8 +22,10 @@ from app.models.prompt_workshop import PromptWorkshopItem, PromptSubmission, Pro
 from app.models.background_task import BackgroundTask
 from app.models.announcement import Announcement
 from app.models.project_agent import AgentConversation, AgentMessage, AgentToolCall, AgentExecutionStep
+from app.models.fanqie import FanqieWorkbench, FanqieQueueItem, FanqieConnection
 
 __all__ = [
+    "FanqieWorkbench", "FanqieQueueItem", "FanqieConnection",
     "Project",
     "Outline",
     "Chapter",

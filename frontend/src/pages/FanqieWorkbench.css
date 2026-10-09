@@ -1,0 +1,37 @@
+.fanqie-workbench {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 8px 48px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.fanqie-workbench .ant-card-head-wrapper {
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 12px;
+}
+
+.fanqie-workbench .ant-card-head-title {
+  white-space: normal;
+}
+
+.fanqie-workbench .ant-card-extra {
+  margin-inline-start: 0;
+  max-width: 100%;
+}
+
+.fanqie-workbench .ant-card-extra > .ant-space {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .fanqie-workbench { padding: 8px 0 32px; }
+  .fanqie-workbench .ant-card-body { padding: 16px; }
+  .fanqie-workbench .ant-card-head { padding-inline: 16px; }
+}

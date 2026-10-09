@@ -1,8 +1,10 @@
+// Modified by YOIMIYA66 for QingMo, 2026-10-09; see MODIFICATIONS.md.
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Card, Button, Modal, message, Spin, Space, Tag, Typography, Upload, Checkbox, Tooltip, Drawer, Menu, theme, Badge } from 'antd';
+import { Card, Button, Modal, message, Spin, Space, Tag, Typography, Upload, Checkbox, Tooltip, Drawer, Menu, theme, Badge, Input } from 'antd';
 import { EditOutlined, BookOutlined, CalendarOutlined, FileTextOutlined, TrophyOutlined, SettingOutlined, UploadOutlined, ApiOutlined, FileSearchOutlined, MenuUnfoldOutlined, MenuFoldOutlined, BulbOutlined, MoonOutlined, DesktopOutlined, MailOutlined, BellOutlined } from '@ant-design/icons';
 import { authApi, projectApi } from '../services/api';
+import { fanqieApi } from '../services/fanqieApi';
 import { useStore } from '../store';
 import { useProjectSync } from '../store/hooks';
 import { eventBus, EventNames } from '../store/eventBus';
@@ -896,7 +898,14 @@ export default function ProjectList() {
           {activeView === 'book-import' && <BookImport />}
           
           {activeView === 'projects' && (
-            <BookshelfPage
+            <><Button icon={<BookOutlined />} style={{ marginBottom: 16 }} onClick={() => {
+              let title = '';
+              Modal.confirm({ title: '新建番茄小说', content: <Input placeholder="输入暂定书名" maxLength={200} onChange={e => { title = e.target.value; }} />, okText: '进入番茄工作台', cancelText: '取消', onOk: async () => {
+                if (!title.trim()) { message.warning('请填写暂定书名'); throw new Error('请输入书名'); }
+                const created = await fanqieApi.create(title);
+                navigate(`/project/${created.project_id}/fanqie`);
+              } });
+            }}>新建番茄小说</Button><BookshelfPage
               isMobile={isMobile}
               loading={loading}
               projects={projects}
@@ -918,7 +927,7 @@ export default function ProjectList() {
               getDisplayStatus={getDisplayStatus}
               getStatusTag={getStatusTag}
               formatDate={formatDate}
-            />
+            /></>
           )}
         
         <ChangelogFloatingButton />

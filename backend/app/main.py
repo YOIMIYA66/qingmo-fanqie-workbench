@@ -1,3 +1,4 @@
+# Modified by YOIMIYA66 for QingMo, 2026-10-09; see MODIFICATIONS.md.
 """FastAPI应用主入口"""
 from fastapi import FastAPI, Request, status, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
@@ -106,9 +107,13 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning(f"后台任务表检查失败（不影响启动）: {e}")
 
+    from app.services.fanqie_workbench import initialize_workbench, shutdown_workbench
+    await initialize_workbench()
     logger.info("应用启动完成")
     
     yield
+
+    await shutdown_workbench()
     
     # 清理MCP插件
     await mcp_client.cleanup()
@@ -209,10 +214,11 @@ from app.api import (
     auth, users, settings, writing_styles, memories,
     mcp_plugins, admin, inspiration, prompt_templates,
     changelog, careers, foreshadows, prompt_workshop, book_import,
-    project_covers, project_agent, tasks, skills, announcements
+    project_covers, project_agent, tasks, skills, announcements, fanqie
 )
 
 app.include_router(auth.router, prefix="/api")
+app.include_router(fanqie.router, prefix="/api")
 app.include_router(users.router, prefix="/api")
 app.include_router(settings.router, prefix="/api")
 app.include_router(admin.router, prefix="/api")

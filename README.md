@@ -13,7 +13,7 @@
 [![React · TypeScript](https://img.shields.io/badge/Frontend-React%20%C2%B7%20TypeScript-1f232b?style=flat-square)](MODIFICATIONS.md)
 [![Based on MuMuAINovel](https://img.shields.io/badge/Upstream-MuMuAINovel%20(GPL%20v3)-475569?style=flat-square)](#与上游项目关系与二开差异)
 
-[核心流程](#从选题到连载) · [功能与入口](#功能与入口) · [二开差异](#与上游项目关系与二开差异) · [Windows 本地启动](#windows-本地启动) · [使用指南](FANQIE_WORKBENCH.md) · [常见问题](#使用前常见问题) · [开发验证](#开发验证)
+[核心流程](#从选题到连载) · [功能与入口](#功能与入口) · [二开差异](#与上游项目关系与二开差异) · [Windows 本地启动](#windows-本地启动) · [使用指南](FANQIE_WORKBENCH.md) · [常见问题](#使用前常见问题) · [开发验证](#数据安全版权与开发验证)
 
 </div>
 

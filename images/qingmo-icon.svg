@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="青墨写作工作台 logo">
+  <defs>
+    <!-- Celadon-ink matte squircle -->
+    <linearGradient id="qmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14262B"/>
+      <stop offset="100%" stop-color="#0C1519"/>
+    </linearGradient>
+    <linearGradient id="qmRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E7278"/>
+      <stop offset="100%" stop-color="#1C343A"/>
+    </linearGradient>
+    <linearGradient id="qmJade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="qmInk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2F5F2"/>
+      <stop offset="100%" stop-color="#7DD3C8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App icon squircle matching YOIMIYA66 flagship family -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#qmBg)"/>
+  <rect x="5" y="5" width="118" height="118" rx="27" fill="none" stroke="url(#qmRim)" stroke-width="2"/>
+
+  <!-- Subtle ink-stone circular halo -->
+  <circle cx="62" cy="64" r="39" fill="#0F1E22" stroke="#244248" stroke-width="1.5"/>
+
+  <!-- Manuscript scroll / clean writing lines on the left-bottom -->
+  <rect x="33" y="46" width="26" height="4.5" rx="2.25" fill="#2A4D54"/>
+  <rect x="33" y="58" width="20" height="4.5" rx="2.25" fill="#2A4D54"/>
+  <rect x="33" y="70" width="32" height="4.5" rx="2.25" fill="#3B6E75"/>
+  <rect x="33" y="82" width="44" height="4.5" rx="2.25" fill="url(#qmJade)" opacity="0.88"/>
+
+  <!-- Refined calligraphy nib / brush sweep (diagonal ink stroke) -->
+  <path d="M 92 31 C 83 36 72 48 63 61 C 59 67 57 73 56 76 C 60 75 66 72 72 67 C 83 58 92 45 96 34 C 96.8 31.8 94.5 29.7 92 31 Z"
+        fill="url(#qmInk)"/>
+  <path d="M 65 65 L 82 47" stroke="#14262B" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Traditional vermilion seal accent (朱砂印章) -->
+  <rect x="82" y="76" width="16" height="16" rx="3.5" fill="#DC5848"/>
+  <rect x="85.5" y="79.5" width="9" height="9" rx="1.5" fill="none" stroke="#FFF1EE" stroke-width="1.5"/>
+</svg>

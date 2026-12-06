@@ -109,6 +109,22 @@
 
 ## Windows 本地启动
 
+### 一键复制给 AI 自动部署
+
+直接复制以下提示词发给 **Claude Code / Codex CLI / Antigravity / Cursor / Qoder CLI**，即可自动检查环境、部署本地工作台并启动校验：
+
+```text
+请帮我在 Windows 本机部署并启动 YOIMIYA66/qingmo-fanqie-workbench：
+
+1. 检查前置环境：PowerShell 7（`pwsh --version`）、`git --version`、`uv --version`、`node -v`（要求 20.19+ 或 22.12+）；如有缺失请先告诉我安装方式。
+2. 将 `https://github.com/YOIMIYA66/qingmo-fanqie-workbench.git` 克隆到合适本地目录（如目录不明确请先向我确认）。
+3. 说明首次安装会下载依赖、Playwright Chromium 与约 480 MB 上游 ONNX 记忆模型（不入库），确认后执行 `./scripts/setup-fanqie.ps1`。
+4. 启动本地服务 `./scripts/start-fanqie.ps1`（如 8000 端口冲突则改用 `-Port 8001`），验证 `http://127.0.0.1:8000`（或对应端口）可访问。
+5. 安全边界：不要使用未验证的上游 Docker 配置执行番茄浏览器发布；绝不要索取、打印或提交我的番茄账号密码、Cookie、模型 API Key 或 `backend/.env` / `backend/data/`；启动完成后提醒我自行在浏览器设置本地工作台登录、配置模型 API，并先在番茄作者平台创建测试作品绑定验证。
+```
+
+### 手动安装与启动
+
 准备 **PowerShell 7**、**Git**、**uv**、**Node.js 20.19+ 或 22.12+**。脚本使用 Python 3.12，首次安装会下载依赖、Playwright Chromium 与上游所需的 ONNX 记忆模型（约 480 MB，不入库）：
 
 ```powershell

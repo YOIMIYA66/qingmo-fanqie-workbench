@@ -8,10 +8,10 @@
 
 把选题研究、素材库、大纲讨论、逐章创作、精修稿替换与番茄原生定时放进同一个本地工作台——作者掌控故事取舍与终稿审核，工作台负责上下文组织、持久化队列与提交回读核验。
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-3b82f6?style=flat-square)](LICENSE)
-[![Python 3.12 · FastAPI](https://img.shields.io/badge/Backend-Python%203.12%20%C2%B7%20FastAPI-059669?style=flat-square)](FANQIE_WORKBENCH.md)
-[![React · TypeScript](https://img.shields.io/badge/Frontend-React%20%C2%B7%20TypeScript-1f232b?style=flat-square)](MODIFICATIONS.md)
-[![Based on MuMuAINovel](https://img.shields.io/badge/Upstream-MuMuAINovel%20(GPL%20v3)-475569?style=flat-square)](#与上游项目关系与二开差异)
+[![License: GPL v3](images/badges/license-gpl-v3.svg)](LICENSE)
+[![Python 3.12 · FastAPI](images/badges/backend-python-3-12-fastapi.svg)](FANQIE_WORKBENCH.md)
+[![React · TypeScript](images/badges/frontend-react-typescript.svg)](MODIFICATIONS.md)
+[![Based on MuMuAINovel](images/badges/upstream-mumuainovel-gpl-v3.svg)](#与上游项目关系与二开差异)
 
 [核心流程](#从选题到连载) · [功能与入口](#功能与入口) · [二开差异](#与上游项目关系与二开差异) · [Windows 本地启动](#windows-本地启动) · [使用指南](FANQIE_WORKBENCH.md) · [常见问题](#使用前常见问题) · [开发验证](#数据安全版权与开发验证)
 
